@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Conocimiento y Palabra — Orando por madurez | Fil 1.9-11</title>
+  <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --bg: #f5f1eb;
+      --card: #ffffff;
+      --muted: #5d5047;
+      --accent: #2c5e7f;        /* azul sobrio */
+      --accent-2: #4a8db7;
+      --accent-light: #e8f0f7;
+      --maxw: 1200px;
+      --shadow: 0 10px 30px rgba(30, 41, 51, 0.12);
+      --shadow-light: 0 6px 20px rgba(30, 41, 51, 0.06);
+      --border-radius: 12px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Montserrat, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(180deg, var(--bg), #f0ebe5);
+      color: #2b2a27;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 20px;
+    }
+    /* header */
+    .church-header {
+      text-align: center;
+      padding: 25px 0;
+      border-bottom: 1px solid rgba(44, 94, 127, 0.2);
+      margin-bottom: 30px;
+      position: relative;
+    }
+    .church-name {
+      font-family: Merriweather, serif;
+      font-size: 28px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+    .church-motto {
+      font-size: 16px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .header-icon {
+      position: absolute;
+      top: 25px;
+      right: 20px;
+      color: var(--accent);
+      font-size: 24px;
+    }
+    /* hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 30px;
+      background: linear-gradient(135deg, rgba(44, 94, 127, 0.05) 0%, rgba(44, 94, 127, 0.01) 100%);
+      border-radius: var(--border-radius);
+      padding: 35px;
+      margin-bottom: 40px;
+      box-shadow: var(--shadow-light);
+      border: 1px solid rgba(44, 94, 127, 0.1);
+    }
+    @media (min-width: 768px) {
+      .hero { grid-template-columns: 1.2fr 1fr; }
+    }
+    .hero-content h1 {
+      font-family: Merriweather, serif;
+      font-size: 38px;
+      color: #2c3e50;
+      margin-bottom: 15px;
+      line-height: 1.2;
+    }
+    .eyebrow {
+      color: var(--accent);
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      font-size: 13px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: inline-block;
+      padding: 5px 12px;
+      background-color: var(--accent-light);
+      border-radius: 20px;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 25px;
+    }
+    .hero-image-placeholder {
+      background: linear-gradient(45deg, var(--accent), var(--accent-2));
+      border-radius: var(--border-radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      flex-direction: column;
+      padding: 30px;
+      text-align: center;
+      height: 100%;
+      min-height: 260px;
+    }
+    .placeholder-icon { font-size: 60px; margin-bottom: 20px; }
+    /* layout */
+    .magazine-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+    }
+    @media (min-width: 992px) {
+      .magazine-layout { grid-template-columns: 2fr 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--border-radius);
+      padding: 30px;
+      margin-bottom: 30px;
+      box-shadow: var(--shadow-light);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border-left: 4px solid transparent;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(30,41,51,0.1);
+      border-left-color: var(--accent);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid rgba(44, 94, 127, 0.1);
+    }
+    .card-number {
+      background: var(--accent);
+      color: white;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: bold; margin-right: 18px; font-size: 18px;
+    }
+    .card-title {
+      font-family: Merriweather, serif;
+      font-size: 26px;
+      color: #2c3e50;
+      margin: 0;
+    }
+    .card-subtitle {
+      font-family: Merriweather, serif;
+      font-size: 22px;
+      color: var(--accent);
+      margin: 25px 0 15px;
+      border-left: 3px solid var(--accent);
+      padding-left: 10px;
+    }
+    .card-content { color: var(--muted); }
+    .quote {
+      border-left: 4px solid var(--accent);
+      padding: 20px 25px;
+      margin: 25px 0;
+      background: linear-gradient(180deg, #fff 0%, rgba(74,141,183,0.05) 100%);
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+    }
+    .quote-text {
+      font-family: Merriweather, serif;
+      font-size: 20px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+    .quote-reference { text-align: right; font-size: 15px; color: var(--muted); }
+    /* tabla cuadrantes */
+    .quadrant-table {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin: 30px 0;
+      font-size: 0.95rem;
+    }
+    .quadrant {
+      background: #f9fbfd;
+      padding: 16px;
+      border-radius: 12px;
+      border-left: 6px solid;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.02);
+    }
+    .quadrant h4 { margin-bottom: 10px; font-family: Merriweather, serif; }
+    .quadrant ul { list-style: none; padding-left: 0; }
+    .quadrant li::before { content: "• "; color: var(--accent); font-weight: bold; }
+    .quad-i { border-color: #d44c2f; }   /* urgente/importante */
+    .quad-ii { border-color: #2a7f62; }  /* importante no urgente */
+    .quad-iii { border-color: #e6b422; } /* urgente no importante */
+    .quad-iv { border-color: #a0aec0; }  /* ni urgente ni importante */
+    .badge {
+      background: var(--accent-2); color: white; padding: 4px 12px; border-radius: 30px;
+      font-size: 13px; font-weight: 600; margin-left: 10px;
+    }
+    .interactive-element {
+      background: linear-gradient(135deg, #f0f7fc, #e8f0f7);
+      border-radius: 10px; padding: 20px; margin: 25px 0; text-align: center;
+      cursor: pointer; transition: all 0.3s ease; border: 1px solid rgba(44,94,127,0.1);
+    }
+    .interactive-element:hover {
+      background: linear-gradient(135deg, #e8f0f7, #d9e8f3);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(44,94,127,0.1);
+    }
+    .interactive-title { font-family: Merriweather, serif; font-size: 18px; color: var(--accent); margin-bottom: 10px; }
+    /* dinámica / batería */
+    .battery-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px,1fr)); gap: 15px; margin: 25px 0;
+    }
+    .battery-item {
+      background: #f3f7fb; border-radius: 30px; padding: 15px; text-align: center;
+      border: 1px solid rgba(44,94,127,0.2);
+    }
+    .battery-item span { font-weight: 700; color: var(--accent); font-size: 20px; display: block; }
+    .footer {
+      text-align: center; padding: 40px 0; margin-top: 50px;
+      color: var(--muted); border-top: 1px solid rgba(44,94,127,0.1);
+    }
+    /* preguntas / aplicación */
+    .question-item {
+      background: linear-gradient(180deg,#fff 0%, #f9fbfd 100%);
+      border-radius: 10px; padding: 20px; margin-bottom: 15px;
+      border-left: 3px solid var(--accent);
+    }
+    .question-text { font-weight: 600; color: #2c3e50; margin-bottom: 10px; }
+    .answer-text { color: var(--muted); padding: 12px 15px; background: rgba(44,94,127,0.05); border-radius: 8px; }
+    .stats-box {
+      display: flex; justify-content: space-around; text-align: center; margin: 30px 0;
+    }
+    .stat-item { padding: 15px; }
+    .stat-number { font-family: Merriweather, serif; font-size: 36px; color: var(--accent); font-weight: bold; }
+    .fade-in { animation: fadeIn 0.6s ease forwards; }
+    @keyframes fadeIn { 0% { opacity:0; transform:translateY(20px); } 100%{ opacity:1; transform:translateY(0); } }
+    .delay-1 { animation-delay:0.1s; opacity:0; }
+    .delay-2 { animation-delay:0.2s; opacity:0; }
+    .delay-3 { animation-delay:0.3s; opacity:0; }
+    .delay-4 { animation-delay:0.4s; opacity:0; }
+    .delay-5 { animation-delay:0.5s; opacity:0; }
+    @media (max-width: 767px) {
+      .hero-content h1 { font-size:30px; }
+      .card-title { font-size:22px; }
+      .quadrant-table { grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <!-- header -->
+  <header class="church-header">
+    <div class="church-name">Iglesia Bautista de Sola</div>
+    <div class="church-motto">Solo Cristo Salva</div>
+    <div class="header-icon"><i class="fas fa-bible"></i></div>
+  </header>
+
+  <!-- hero -->
+  <section class="hero fade-in">
+    <div class="hero-content">
+      <div class="eyebrow">Filipenses 1:9-11</div>
+      <h1>Conocimiento y Palabra <br>Orando por madurez</h1>
+      <p class="lead">El crecimiento espiritual verdadero se evidencia cuando el amor se combina con conocimiento, las decisiones disciernen lo mejor, y la vida refleja la justicia de Cristo.</p>
+      <div class="interactive-element" onclick="scrollToSection('oracion-pablo')">
+        <div class="interactive-title"><i class="fas fa-pray"></i>  La oración de Pablo</div>
+        <p>“Que vuestro amor abunde más y más en ciencia y en conocimiento…”</p>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-image-placeholder">
+        <div class="placeholder-icon"><i class="fas fa-scroll"></i></div>
+        <h3 style="color:white;">Madurez en Cristo</h3>
+        <p style="color:rgba(255,255,255,0.9);">Fil 1.9-11</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- estadísticas simbólicas -->
+  <div class="stats-box fade-in delay-1">
+    <div class="stat-item"><span class="stat-number">4</span><span class="stat-label">Dimensiones</span></div>
+    <div class="stat-item"><span class="stat-number">4</span><span class="stat-label">Cuadrantes</span></div>
+    <div class="stat-item"><span class="stat-number">19</span><span class="stat-label">Preguntas</span></div>
+  </div>
+
+  <!-- layout principal -->
+  <div class="magazine-layout">
+    <main class="main-content">
+
+      <!-- INTRO: ¿por qué oramos? -->
+      <section class="card fade-in delay-1" id="oracion-pablo">
+        <div class="card-header"><div class="card-number">1</div><h2 class="card-title">¿Por qué oramos?</h2></div>
+        <div class="card-content">
+          <p><strong>Uno de los reflejos más genuinos de nuestro corazón son nuestras oraciones.</strong> Hablan de lo que sabemos de Dios y de lo que esperamos de él. Pablo no pide salud ni bienestar, sino <strong>madurez</strong>: que lleguen a ser como Jesús.</p>
+          <div class="quote">
+            <div class="quote-text">“Y esto pido en oración, que vuestro amor abunde aún más y más en ciencia y en todo conocimiento”</div>
+            <div class="quote-reference">Filipenses 1:9</div>
+          </div>
+          <p>Las cosas por las que pedimos continuamente (comida, paz social) Dios las dará por añadidura (Mt 6:33). Pero la madurez requiere esfuerzo, determinación y una vida entregada. No se alcanza con teléfono o televisión, sino con la Palabra y el Espíritu.</p>
+        </div>
+      </section>
+
+      <!-- I. Vuestro amor abunde en conocimiento -->
+      <section class="card">
+        <div class="card-header"><div class="card-number">2</div><h2 class="card-title">I. Vuestro amor…</h2></div>
+        <div class="card-content">
+          <p><i class="fas fa-heart" style="color:var(--accent); margin-right:8px;"></i> Pablo no ora desde cero: ellos ya tenían amor. Pide que <strong>abunde más y más</strong>. Madurar es crecer; no basta con el tiempo, hay que avanzar. “Muchas oportunidades fueron estropeadas por nuestras decisiones”.</p>
+          <p><strong>Amor con conocimiento:</strong> No separar mente y corazón. El amor que no busca conocer a Dios se vuelve sentimentalismo; la cabeza llena sin amor es frialdad. ¿Y si amaras tanto al Señor que quisieras conocerle? El amor genuino desea aprender, pregunta, estudia. El que ama a Dios quiere aprender de él (si Dios es infinito, nunca dejaré de aprender).</p>
+          <div class="interactive-element" onclick="toggleContent('estudio-amor')">
+            <div class="interactive-title">Amor que investiga</div>
+            <p>¿Cuánto tiempo pasas estudiando la Biblia?</p>
+            <div id="estudio-amor" style="display:none; margin-top:15px; background:white; padding:15px; border-radius:8px;">
+              <p>El primer tipo de conocimiento (mental) se alimenta de lectura, sermones, estudio. El segundo (experimental) viene de la vida, los errores, los niños, las circunstancias. Ambos son necesarios.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- II. Aprobando lo mejor + CUADRANTES (tabla) -->
+      <section class="card">
+        <div class="card-header"><div class="card-number">3</div><h2 class="card-title">II. Aprobando lo mejor</h2></div>
+        <div class="card-content">
+          <p>La palabra griega <em>dokimadzo</em> (como en Santiago) se usaba para purificar metales. El cristiano maduro <strong>aprueba lo mejor</strong> en sus decisiones. Las decisiones muestran el equilibrio entre mente y corazón.</p>
+          <p><strong>La vida se compone de pequeñas decisiones.</strong> ¿Qué cosa que no estás haciendo ahora mejoraría tu vida enormemente? Esa actividad pertenece al <strong>cuadrante II</strong> (importante, no urgente).</p>
+
+          <!-- TABLA DE LOS CUADRANTES (explicación detallada) -->
+          <h4 class="card-subtitle">Los cuatro cuadrantes de la vida</h4>
+          <div class="quadrant-table">
+            <div class="quadrant quad-i">
+              <h4><i class="fas fa-exclamation-triangle"></i> I. Urgente e importante</h4>
+              <ul>
+                <li>Emergencias médicas</li>
+                <li>Problemas familiares graves</li>
+                <li>Entregas de última hora</li>
+                <li>Discusiones</li>
+              </ul>
+            </div>
+            <div class="quadrant quad-ii">
+              <h4><i class="fas fa-calendar-check"></i> II. Importante, NO urgente <span class="badge">¡clave!</span></h4>
+              <ul>
+                <li>Estudio de la Biblia</li>
+                <li>Cultivar tu vida espiritual</li>
+                <li>Ejercitarte, chequeo médico</li>
+                <li>Desarrollar relaciones profundas</li>
+                <li>Superación personal</li>
+              </ul>
+            </div>
+            <div class="quadrant quad-iii">
+              <h4><i class="fas fa-bell"></i> III. Urgente, NO importante</h4>
+              <ul>
+                <li>Llamadas interminables</li>
+                <li>Reuniones sin propósito</li>
+                <li>Interrupciones constantes</li>
+                <li>Actividades populares</li>
+              </ul>
+            </div>
+            <div class="quadrant quad-iv">
+              <h4><i class="fas fa-stopwatch"></i> IV. Ni urgente ni importante</h4>
+              <ul>
+                <li>Ver televisión sin control</li>
+                <li>Redes sociales sin límite</li>
+                <li>Dormir en exceso</li>
+                <li>Chismes, videos sin sentido</li>
+              </ul>
+            </div>
+          </div>
+          <p>La mayoría vive en I, III y IV. La gente efectiva invierte en el cuadrante II: allí ocurren los milagros, escuchamos la voz de Dios, nos enamoramos de nuevo de nuestro cónyuge. <strong>El mayor enemigo de lo mejor es lo bueno.</strong> Hay que decir “no” a lo bueno para decir “sí” a lo mejor. Un cristiano maduro tiene prioridades definidas.</p>
+          <div class="interactive-element" onclick="toggleContent('ejemplo-prioridad')">
+            <div class="interactive-title">Ejemplo: tiempo en WhatsApp</div>
+            <p>¿Estás en el cuadrante II o IV?</p>
+            <div id="ejemplo-prioridad" style="display:none; background:white; padding:15px; border-radius:8px;">
+              <p>Si pasas horas en grupos y cadenas, estás en IV. No dejes que lo bueno (conectarse) te robe lo mejor (intimidad con Dios).</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- III. Vuestra vida: sinceros, frutos, gloria -->
+      <section class="card">
+        <div class="card-header"><div class="card-number">4</div><h2 class="card-title">III. Vuestra vida</h2></div>
+        <div class="card-content">
+          <p><strong>a) Sinceros e irreprensibles:</strong> <em>Eilikrinos</em> = “juzgado a la luz del sol”. Examinarnos: ¿cuáles son mis defectos? (ira, envidia, orgullo, lascivia). Las victorias privadas preceden a las públicas. Exponernos a la luz revela lo que hay que pulir.</p>
+          <p><strong>b) Llenos de frutos de justicia:</strong> El fruto del Espíritu es uno solo (amor, gozo, paz…). El maduro está <em>lleno</em> de ese fruto, no por esfuerzo propio sino por medio de Jesucristo.</p>
+          <p><strong>c) Gloria y alabanza de Dios:</strong> El fin último. Vivir para su gloria hace posible todo lo anterior.</p>
+          <div class="quote">
+            <div class="quote-text">“llenos de frutos de justicia que son por medio de Jesucristo, para gloria y alabanza de Dios”</div>
+            <div class="quote-reference">Fil 1:11</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- DINÁMICA / BATERÍA DE MADUREZ (copiada del doc) -->
+      <section class="card">
+        <div class="card-header"><div class="card-number">5</div><h2 class="card-title">Batería de la madurez</h2></div>
+        <div class="card-content">
+          <p><strong>Evalúa tu vida con honestidad (1-5).</strong> Al final tendrás un reflejo visual.</p>
+          <div class="battery-grid">
+            <div class="battery-item"><span>Amor (3)</span> Tiempo a solas, adoración, comunión continua</div>
+            <div class="battery-item"><span>Conocimiento (4)</span> Lectura diaria, estudio, hablar de Dios, cursos</div>
+            <div class="battery-item"><span>Aprobar lo mejor (3)</span> Consultar a Dios, pedir consejo, buscar madurez</div>
+            <div class="battery-item"><span>Sinceros (4)</span> Conozco defectos, busco ayuda, rindo cuentas</div>
+            <div class="battery-item"><span>Frutos de justicia (5)</span> Buenas relaciones, perdono, busco bienestar</div>
+          </div>
+          <p><strong>Preguntas clave:</strong> ¿Reconoces tus defectos? ¿Buscas ayuda? ¿Los demás notan a Cristo en ti? Esta batería es un punto de partida. Dios quiere que crezcas, y la iglesia está para ayudarte. <em>“De gloria en gloria te veo”</em>.</p>
+          <div class="interactive-element" onclick="toggleContent('aslan')">
+            <div class="interactive-title">Aslan y Lucy</div>
+            <p>“Cada vez soy más grande, Lucy” — no tengas miedo al crecimiento.</p>
+            <div id="aslan" style="display:none; margin-top:15px;">
+              <p>En <em>El príncipe Caspian</em>, Lucy ve a Aslan más grande porque ella ha crecido. Así es la madurez: vemos a Dios más grande, y nosotros vamos siendo transformados.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Preguntas desafiantes sobre madurez (similares al doc) -->
+      <section class="questions-section fade-in delay-4">
+        <h2 class="card-title" style="margin-bottom:25px;">Preguntas que llevan a madurar</h2>
+        <div class="question-item">
+          <div class="question-text">1. Si amo a Dios, ¿por qué me cuesta obedecerle?</div>
+          <div class="answer-text">Porque el amor debe ir acompañado de conocimiento. No basta el sentimiento; necesitamos conocer sus mandamientos y el porqué de ellos. El amor genuino busca agradar.</div>
+        </div>
+        <div class="question-item">
+          <div class="question-text">2. ¿Cómo discernir lo mejor entre muchas cosas buenas?</div>
+          <div class="answer-text">Viviendo en el cuadrante II: priorizar lo importante no urgente. Pasar tiempo con Dios da claridad para elegir. Pide consejo a creyentes maduros.</div>
+        </div>
+        <div class="interactive-element" onclick="toggleContent('mas-preguntas')">
+          <div class="interactive-title">+ 13 preguntas (documento original)</div>
+          <p>Libre albedrío, soberanía, Antiguo vs Nuevo Testamento, rol de la mujer, etc.</p>
+          <div id="mas-preguntas" style="display:none; text-align:left;">
+            <ul>
+              <li>¿Cómo se relacionan la justificación y las obras?</li>
+              <li>¿Por qué el sufrimiento si Dios es amor?</li>
+              <li>¿Qué significa “tomar su cruz”?</li>
+              <li>¿Puede un cristiano perder la salvación?</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conclusión + historia carretilla -->
+      <section class="card fade-in delay-5">
+        <div class="card-header"><div class="card-number">6</div><h2 class="card-title">Conclusión: Crecer es el llamado</h2></div>
+        <div class="card-content">
+          <p><strong>Historia de la carretilla en las cataratas:</strong> Un hombre colocó una carretilla sobre una cuerda tensa y preguntó si creían que podía cruzarla. Todos dijeron que sí. Luego preguntó: “¿quién se sube?”. Sólo uno confió de verdad. <strong>Creer implica subirse, rendir las fuerzas propias, dejar que Dios te lleve.</strong></p>
+          <div class="quote">
+            <div class="quote-text">“Jehová cumplirá su propósito en mí; tu misericordia, oh Jehová, es para siempre”</div>
+            <div class="quote-reference">Salmo 138:8</div>
+          </div>
+          <p><strong>Invitación:</strong> Escribe en un papel tu nivel de madurez, entrégaselo a Dios (simbólicamente). Puedes orar ahora: <em>“Señor, ayúdame a crecer, no estoy solo, tú estás conmigo en el proceso”</em>. Dios no te soltará hasta que su obra esté completa.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- SIDEBAR (conceptos y próxima clase) -->
+    <aside class="sidebar">
+      <div class="sidebar-card fade-in delay-2">
+        <h3 class="sidebar-title">Conceptos clave</h3>
+        <ul style="list-style:none;">
+          <li><i class="fas fa-check-circle" style="color:var(--accent); margin-right:8px;"></i>Amor + Conocimiento</li>
+          <li><i class="fas fa-check-circle" style="color:var(--accent); margin-right:8px;"></i>Dokimadzo (aprobar)</li>
+          <li><i class="fas fa-check-circle" style="color:var(--accent); margin-right:8px;"></i>Cuadrante II</li>
+          <li><i class="fas fa-check-circle" style="color:var(--accent); margin-right:8px;"></i>Eilikrinos (sincero)</li>
+          <li><i class="fas fa-check-circle" style="color:var(--accent); margin-right:8px;"></i>Fruto de justicia</li>
+        </ul>
+        <div class="tags" style="display:flex; flex-wrap:wrap; gap:10px; margin-top:20px;">
+          <span class="tag" style="background:var(--accent);">madurez</span>
+          <span class="tag" style="background:var(--accent-2);">oración</span>
+          <span class="tag" style="background:var(--accent);">prioridades</span>
+        </div>
+      </div>
+
+      <div class="sidebar-card fade-in delay-3">
+        <h3 class="sidebar-title">Cuadrante II en acción</h3>
+        <p>Lo que mejoraría tu vida ahora mismo (y no haces) está ahí: leer la Biblia a diario, hacer ejercicio, invertir en tu matrimonio, estudiar, orar. Empieza hoy con 15 minutos.</p>
+      </div>
+
+      <div class="sidebar-card fade-in delay-4">
+        <h3 class="sidebar-title">Próxima clase</h3>
+        <p><strong>La autoestima a la luz de la Biblia</strong><br> ¿Qué dice Dios de ti? No te creas más ni menos de lo que eres.</p>
+      </div>
+      <div class="sidebar-card">
+        <h3 class="sidebar-title">Referencia</h3>
+        <p>Rolando Y. Desdín García<br><em>Conocimiento y Palabra</em> – Estudio en Filipenses</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- footer -->
+  <footer class="footer">
+    <p>Iglesia Bautista de Sola — Solo Cristo Salva</p>
+    <p>Clase: Conocimiento y Palabra (Fil 1.9‑11) · Orando por madurez</p>
+    <p style="margin-top:15px;">“La fe que no se pregunta, no crece”</p>
+  </footer>
+</div>
+
+<script>
+  function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+  function toggleContent(id) {
+    const el = document.getElementById(id);
+    if (el) el.style.display = (el.style.display === 'none' || el.style.display === '') ? 'block' : 'none';
+  }
+  // animación simple al cargar
+  document.addEventListener('DOMContentLoaded', ()=>{
+    // Intersection Observer para repetir fade-in (opcional)
+  });
+</script>
+</body>
+</html>
